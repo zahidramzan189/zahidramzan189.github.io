@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { site } from "@/config/site";
-import { introDelay } from "@/lib/intro";
 
 const MESSAGE = "Hi Zahid, I saw your portfolio and would like to talk.";
 
@@ -17,22 +16,39 @@ const MESSAGE = "Hi Zahid, I saw your portfolio and would like to talk.";
 export function WhatsAppFab() {
   const [open, setOpen] = useState(false);
   const [peek, setPeek] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const href = `${site.links.whatsapp}?text=${encodeURIComponent(MESSAGE)}`;
 
+  // Step out of the way where WhatsApp is already on screen (contact section, footer),
+  // so the button never covers the form's send buttons.
   useEffect(() => {
-    // Show a friendly hint bubble once, a few seconds after landing.
-    const t = window.setTimeout(() => setPeek(true), (introDelay() + 6) * 1000);
-    const h = window.setTimeout(() => setPeek(false), (introDelay() + 13) * 1000);
-    return () => {
-      window.clearTimeout(t);
-      window.clearTimeout(h);
-    };
+    const targets = [document.getElementById("contact"), document.querySelector("footer")].filter(Boolean) as Element[];
+    if (!targets.length) return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        setHidden(visible.size > 0);
+        if (visible.size > 0) setPeek(false);
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
   }, []);
 
   if (!site.links.whatsapp) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[130] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
+    <motion.div
+      className="fixed bottom-5 right-5 z-[130] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
+      animate={{ y: hidden && !open ? 120 : 0, opacity: hidden && !open ? 0 : 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 28 }}
+      style={{ pointerEvents: hidden && !open ? "none" : "auto" }}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -52,7 +68,7 @@ export function WhatsAppFab() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold leading-tight">{site.name}</p>
-                <p className="text-xs text-white/85">Typically replies within an hour</p>
+                <p className="text-xs text-white/85">Chat on WhatsApp</p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-8 place-items-center rounded-full hover:bg-white/15">
                 <X className="size-4" />
@@ -105,13 +121,11 @@ export function WhatsAppFab() {
         data-cursor={open ? "" : "Chat"}
         initial={{ scale: 0, rotate: -120 }}
         animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 16, delay: introDelay() + 1.2 }}
+        transition={{ type: "spring", stiffness: 260, damping: 16, delay: 1.4 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className="group relative grid size-14 place-items-center rounded-full bg-[linear-gradient(135deg,#25d366,#128c7e)] text-white shadow-[0_12px_40px_-8px_rgb(37_211_102/0.7)] sm:size-16"
+        className="group relative grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,#25d366,#128c7e)] text-white shadow-[0_10px_30px_-10px_rgb(37_211_102/0.6)] sm:size-14"
       >
-        <span className="wa-ring absolute inset-0 rounded-full" aria-hidden="true" />
-        <span className="wa-ring absolute inset-0 rounded-full [animation-delay:1.2s]" aria-hidden="true" />
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
@@ -119,11 +133,11 @@ export function WhatsAppFab() {
             </motion.span>
           ) : (
             <motion.span key="wa" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}>
-              <WhatsappIcon className="size-7 sm:size-8" />
+              <WhatsappIcon className="size-6 sm:size-7" />
             </motion.span>
           )}
         </AnimatePresence>
       </motion.button>
-    </div>
+    </motion.div>
   );
 }
