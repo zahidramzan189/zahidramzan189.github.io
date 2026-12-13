@@ -133,7 +133,7 @@ export const projects: Project[] = [
       { label: "Role dashboards", value: "5", note: "Customer, pharmacy, admin, delivery, analyst" },
       { label: "ML models in the product", value: "4", note: "Search, forecast, anomalies, assistant" },
     ],
-    links: { live: "https://medinet-1-dy96.onrender.com/" },
+    links: { live: "https://medinet-1-dy96.onrender.com/", github: "https://github.com/zahidramzan189/medinet" },
     hue: 158,
     icon: "pill",
   },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
       { src: "/projects/shelfscanner/scan.webp", alt: "Scan a book screen with camera frame", caption: "Scan a book", width: 1264, height: 665 },
       { src: "/projects/shelfscanner/catalog.webp", alt: "Browse the catalog by genre", caption: "Catalog browsing by genre", width: 1264, height: 665 },
     ],
-    links: { live: "https://shelfscanner-web-8a5a.onrender.com/" },
+    links: { live: "https://shelfscanner-web-8a5a.onrender.com/", github: "https://github.com/zahidramzan189/shelfscanner" },
     hue: 42,
     icon: "book",
   },
@@ -196,12 +196,12 @@ export const projects: Project[] = [
     status: "Live",
     tagline: "Credit decisions backed by measurable risk intelligence.",
     summary:
-      "An enterprise-style ML platform that predicts loan default probability with a tuned XGBoost model, turns it into a risk score and band, and tracks every decision on a live dashboard.",
+      "An ML platform that predicts loan default probability with a tuned XGBoost model, turns it into a risk score and band, and tracks every decision on a live dashboard.",
     overview:
       "The Enterprise Credit Risk Engine is a production-style fintech ML platform. An underwriter enters an applicant's profile — age, income, home ownership, employment length, loan intent, grade, amount, interest rate and credit history — and the engine returns a calibrated default probability, a 0–100 risk score and a Low / Medium / High band. The API accepts only the model's inference features (never the target), and a dashboard tracks prediction history, risk distribution, trend and the real trained-model metrics.",
     highlights: [
       { value: "0.934", label: "accuracy" },
-      { value: "0.950", label: "ROC-AUC" },
+      { value: "0.95", label: "ROC-AUC" },
       { value: "0.969", label: "precision" },
     ],
     explanation: {
@@ -228,17 +228,16 @@ export const projects: Project[] = [
       { title: "Ops", items: ["Saved model artefact", "Metrics report", "Render deployment"] },
     ],
     screenshots: [
-      { src: "/projects/credit-risk-engine/dashboard.webp", alt: "Credit risk dashboard with totals, risk distribution and trend", caption: "Risk dashboard", width: 1264, height: 665 },
       { src: "/projects/credit-risk-engine/landing.webp", alt: "Credit Risk Engine landing page", caption: "Landing — API online", width: 1264, height: 665 },
       { src: "/projects/credit-risk-engine/risk-analysis.webp", alt: "Analyze credit risk form", caption: "Underwriting workspace", width: 1264, height: 665 },
-      { src: "/projects/credit-risk-engine/model-performance.webp", alt: "XGBoost model performance metrics and recent predictions", caption: "Model performance & recent predictions", width: 1264, height: 665 },
+      { src: "/projects/credit-risk-engine/dashboard.webp", alt: "Credit risk dashboard with totals, risk distribution and trend", caption: "Risk dashboard", width: 1264, height: 665 },
     ],
     results: [
       { label: "Accuracy", value: "0.934", note: "XGBoost, held-out test set" },
-      { label: "ROC-AUC", value: "0.950", note: "PR-AUC 0.906" },
+      { label: "ROC-AUC", value: "0.95", note: "PR-AUC 0.91" },
       { label: "Precision / Recall", value: "0.969 / 0.721", note: "F1 0.827" },
     ],
-    links: { live: "https://enterprise-credit-risk-engine-1.onrender.com/" },
+    links: { live: "https://enterprise-credit-risk-engine-1.onrender.com/", github: "https://github.com/zahidramzan189/enterprise-credit-risk-engine" },
     hue: 214,
     icon: "chart",
   },
