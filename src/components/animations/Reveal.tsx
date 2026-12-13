@@ -14,16 +14,16 @@ type Props = {
   once?: boolean;
 };
 
-/** Fades and lifts content into view when scrolled to. Respects reduced motion via MotionConfig. */
+/** Fades and lifts content into view when scrolled to (no blur, so text is always sharp). Respects reduced motion via MotionConfig. */
 export function Reveal({ children, className, delay = 0, y = 24, as = "div", once = true }: Props) {
   const M = motion[as];
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, ease, delay }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, margin: "0px 0px -6% 0px" }}
+      transition={{ duration: 0.6, ease, delay }}
     >
       {children}
     </M>
@@ -35,15 +35,15 @@ const container: Variants = {
   show: (stagger: number = 0.08) => ({ transition: { staggerChildren: stagger } }),
 };
 export const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 26, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 22, scale: 0.98 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease } },
 };
 
 /** Parent that staggers its <StaggerItem> children into view. */
 export function Stagger({ children, className, stagger = 0.08, as = "div" }: { children: ReactNode; className?: string; stagger?: number; as?: "div" | "ul" | "ol" }) {
   const M = motion[as];
   return (
-    <M className={className} variants={container} custom={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -8% 0px" }}>
+    <M className={className} variants={container} custom={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -5% 0px" }}>
       {children}
     </M>
   );
