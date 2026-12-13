@@ -9,7 +9,6 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Gallery } from "@/components/projects/Gallery";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { ProjectVisual } from "@/components/showcase/ProjectVisual";
-import { Scramble } from "@/components/fx/Scramble";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Badge, PlaceholderTag } from "@/components/ui/Badge";
@@ -144,7 +143,7 @@ function ProjectContent({ slug }: { slug: string }) {
               <span>/</span>
               <Link href="/projects" className="hover:text-fg">Projects</Link>
               <span>/</span>
-              <span className="text-fg" aria-current="page"><Scramble text={p.name} /></span>
+              <span className="text-fg" aria-current="page">{p.name}</span>
             </nav>
           </Reveal>
           <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr]">
