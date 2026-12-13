@@ -21,8 +21,6 @@ const icons: Record<SkillCategory["icon"], typeof Brain> = {
 // Bento layout: wider cards for the larger categories.
 const spans: Record<string, string> = {
   ml: "md:col-span-2",
-  nlp: "md:col-span-2 lg:col-span-1",
-  web: "md:col-span-2",
   tools: "md:col-span-2 lg:col-span-3",
 };
 
@@ -32,7 +30,7 @@ export function Skills({ index }: { index?: string }) {
       id="skills"
       index={index} eyebrow="Technical skills"
       title={<>The toolkit behind <span className="text-gradient">the models.</span></>}
-      description="No percentage bars. Skills marked with a dot link to a project where you can see them in use."
+      description="No percentage bars. Skills with a glowing dot link to the project where they are used."
     >
       <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
         {skillCategories.map((cat) => {

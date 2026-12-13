@@ -1,75 +1,76 @@
-import { ArrowDownRight, ArrowRight, Download, MapPin } from "lucide-react";
+import { ArrowRight, ArrowDownRight, Download, MapPin } from "lucide-react";
 import { site } from "@/config/site";
 import { LinkButton } from "@/components/ui/Button";
 import { RoleTicker } from "@/components/hero/RoleTicker";
 import { PortraitCard } from "@/components/hero/PortraitCard";
-import { HeroIntro } from "@/components/hero/HeroIntro";
-import { ParticleName } from "@/components/hero/ParticleName";
 import { HeroBackdrop } from "@/components/hero/HeroBackdrop";
+import { NeuralCanvas } from "@/components/hero/NeuralCanvas";
+import { AnimatedName } from "@/components/hero/AnimatedName";
+import { CountUp } from "@/components/hero/CountUp";
+import { Enter } from "@/components/hero/Enter";
 import { Magnetic } from "@/components/fx/Magnetic";
-import { Scramble } from "@/components/fx/Scramble";
 import { CV_DOWNLOAD_NAME, CV_URL, type CvInfo } from "@/lib/cv";
 import { getSocials } from "@/lib/socials";
 import { projects } from "@/data/projects";
 
 export function Hero({ cv }: { cv: CvInfo }) {
-  const socials = getSocials().filter((s) => !s.href.startsWith("tel:"));
+  // Compact icon links in the hero: the channels a recruiter actually uses.
+  const socials = getSocials().filter((s) => ["Email", "LinkedIn", "GitHub", "Fiverr"].includes(s.label));
   const live = projects.filter((p) => p.status === "Live").length;
-  const building = projects.filter((p) => p.status === "In development").length;
+  const [first, ...rest] = site.name.split(" ");
+
+  const stats = [
+    { v: String(live), l: "Apps deployed" },
+    { v: "4", l: "ML models in MediNet" },
+    { v: "0.95", l: "ROC-AUC · credit model" },
+  ];
 
   return (
-    <section className="relative isolate overflow-hidden pb-24 pt-28 sm:pt-32" aria-label="Introduction">
+    <section className="relative isolate overflow-hidden" aria-label="Introduction">
       <HeroBackdrop />
+      <NeuralCanvas className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:radial-gradient(ellipse_at_30%_40%,#000_20%,transparent_75%)]" />
 
-      <div className="container-page">
-        {/* status row */}
-        <HeroIntro delay={0.1}>
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-            <p className="glass inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-              </span>
-              <Scramble text="Available for work · Remote" delay={2.6} />
-            </p>
-            <p className="hidden items-center gap-2 sm:flex">
-              <MapPin className="size-3.5" /> {site.location}
-            </p>
-          </div>
-        </HeroIntro>
-
-        {/* giant interactive name */}
-        <div className="relative mt-8 sm:mt-10">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.35em] text-subtle">
-            <Scramble text={`Hi, I'm ${site.name}`} delay={2.7} />
-          </p>
-          <h1 className="sr-only">
-            {site.name} — {site.title}
-          </h1>
-          <ParticleName text="ZAHID" className="block h-[24vw] max-h-[19rem] min-h-[7rem] w-full touch-pan-y" />
-          <p className="pointer-events-none absolute -bottom-2 right-0 hidden font-mono text-[0.65rem] uppercase tracking-[0.3em] text-subtle md:block">
-            ↖ move your cursor through it · click to burst
-          </p>
-        </div>
-
-        <div className="mt-10 grid items-start gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
+      <div className="container-page flex min-h-[100svh] flex-col justify-center pb-14 pt-28 lg:pb-16 lg:pt-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
           <div>
-            <p className="text-balance text-[2rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-[3.6rem]">
-              <HeroIntro headline={site.headline} highlight={["ai", "real", "users."]} />
-            </p>
+            <Enter delay={0}>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                <p className="glass inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5">
+                  <span className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                    <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {site.availability}
+                </p>
+                <p className="inline-flex items-center gap-1.5 text-subtle">
+                  <MapPin className="size-3.5" /> {site.location}
+                </p>
+              </div>
+            </Enter>
 
-            <HeroIntro delay={0.6}>
-              <p className="mt-6 text-lg text-muted sm:text-xl">
-                <span className="font-medium text-fg">{site.title}</span> — <RoleTicker roles={site.roles} />
+            <h1 className="mt-7 text-[clamp(3rem,8.4vw,6.4rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+              <AnimatedName first={first} last={rest.join(" ")} />
+            </h1>
+
+            <Enter delay={0.55}>
+              <p className="mt-5 text-lg text-muted sm:text-2xl">
+                <span className="font-medium text-fg">{site.title}</span>
+                <span className="mx-2 text-subtle">/</span>
+                <RoleTicker roles={site.roles} />
               </p>
-              <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{site.intro}</p>
-            </HeroIntro>
+            </Enter>
 
-            <HeroIntro delay={0.8}>
-              <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center">
+            <Enter delay={0.7}>
+              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+                <span className="text-fg">{site.headline}</span> {site.intro}
+              </p>
+            </Enter>
+
+            <Enter delay={0.85}>
+              <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center">
                 <Magnetic>
                   <LinkButton href="#projects" size="lg" data-cursor="Explore">
-                    See my live projects <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
+                    View my work <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
                   </LinkButton>
                 </Magnetic>
                 <Magnetic>
@@ -83,42 +84,41 @@ export function Hero({ cv }: { cv: CvInfo }) {
                     </LinkButton>
                   )}
                 </Magnetic>
+                <div className="flex items-center gap-2 xs:ml-2">
+                  {socials.map(({ href, label, Icon }) => (
+                    <Magnetic key={label} strength={0.3}>
+                      <a
+                        href={href}
+                        aria-label={label}
+                        title={label}
+                        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="grid size-11 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-fg"
+                      >
+                        <Icon className="size-[1.1rem]" />
+                      </a>
+                    </Magnetic>
+                  ))}
+                </div>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-2.5">
-                {socials.map(({ href, label, Icon }) => (
-                  <Magnetic key={label} strength={0.25}>
-                    <a
-                      href={href}
-                      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg"
-                    >
-                      <Icon className="size-4" /> {label}
-                    </a>
-                  </Magnetic>
-                ))}
-              </div>
-            </HeroIntro>
+            </Enter>
 
-            {/* live counters */}
-            <HeroIntro delay={1}>
-              <dl className="mt-12 grid max-w-xl grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface">
-                {[
-                  { v: String(live), l: "Live products" },
-                  { v: String(building), l: "In the lab" },
-                  { v: "5th", l: "Semester · SE" },
-                ].map((s) => (
-                  <div key={s.l} className="px-4 py-4 sm:px-6">
-                    <dt className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-subtle">{s.l}</dt>
-                    <dd className="mt-1 text-2xl font-semibold tracking-tight text-gradient sm:text-3xl">{s.v}</dd>
+            <Enter delay={1}>
+              <dl className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+                {stats.map((s, i) => (
+                  <div key={s.l} className="px-4 py-3.5 sm:px-5">
+                    <dd className="text-2xl font-semibold tracking-tight text-gradient sm:text-3xl">
+                      <CountUp value={s.v} delay={1 + i * 0.15} />
+                    </dd>
+                    <dt className="mt-0.5 text-[0.7rem] leading-snug text-subtle sm:text-xs">{s.l}</dt>
                   </div>
                 ))}
               </dl>
-            </HeroIntro>
+            </Enter>
           </div>
 
-          <HeroIntro delay={0.35} y={40}>
+          <Enter delay={0.3} y={40}>
             <PortraitCard />
-          </HeroIntro>
+          </Enter>
         </div>
       </div>
     </section>

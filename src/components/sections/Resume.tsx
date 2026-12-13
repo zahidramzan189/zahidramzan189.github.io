@@ -1,12 +1,21 @@
-import { Download, ExternalLink, FileText, Mail, Upload } from "lucide-react";
+import { Download, Eye, FileText, Mail, Upload } from "lucide-react";
 import { site } from "@/config/site";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/animations/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { Magnetic } from "@/components/fx/Magnetic";
 import { CV_DOWNLOAD_NAME, CV_URL, type CvInfo } from "@/lib/cv";
-import { PdfPreview } from "@/components/resume/PdfPreview";
 
+const glance = [
+  { k: "Role", v: site.title },
+  { k: "Education", v: "BS Software Engineering · 5th semester" },
+  { k: "Deployed apps", v: "MediNet · ShelfScanner · Credit Risk Engine" },
+  { k: "Core stack", v: "Python · scikit-learn · XGBoost · FastAPI · Next.js" },
+  { k: "Location", v: `${site.location} · remote` },
+];
+
+/** CV card: summary on the left, key facts on the right, and two actions — download or view. No embedded preview. */
 export function Resume({ cv, index }: { cv: CvInfo; index?: string }) {
   const isDev = process.env.NODE_ENV !== "production";
   return (
@@ -15,24 +24,29 @@ export function Resume({ cv, index }: { cv: CvInfo; index?: string }) {
       index={index}
       eyebrow="Résumé"
       title={<>The full picture, <span className="text-gradient">on one page.</span></>}
-      description={cv.available ? "Preview my CV below, open it in a new tab, or download the PDF." : "My CV will be available to download here."}
+      description={cv.available ? "Download my CV as a PDF, or view it in your browser." : "My CV will be available to download here."}
     >
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal className="card flex flex-col justify-between gap-8 p-7 sm:p-9">
-          <div>
+      <Reveal className="card relative overflow-hidden p-7 sm:p-10">
+        <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(109_139_255/0.2),transparent)]" aria-hidden="true" />
+        <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="min-w-0">
             <div className="flex items-center gap-4">
-              <div className="relative grid size-14 place-items-center rounded-2xl border border-line bg-[linear-gradient(135deg,rgb(109_139_255/0.22),rgb(34_211_238/0.08))] text-accent">
+              <div className="relative grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-[linear-gradient(135deg,rgb(109_139_255/0.22),rgb(34_211_238/0.08))] text-accent">
                 <FileText className="size-6" />
                 <span className="absolute -bottom-1.5 -right-1.5 rounded-md bg-rose-500 px-1.5 py-0.5 font-mono text-[0.55rem] font-bold text-white">PDF</span>
               </div>
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight">{site.name} — Curriculum Vitae</h3>
+              <div className="min-w-0">
+                <h3 className="text-xl font-semibold tracking-tight">{site.name} — CV</h3>
                 <div className="mt-1.5 flex flex-wrap gap-2">
                   {cv.available ? (
                     <>
                       <Badge tone="live">Available</Badge>
                       <Badge>{cv.sizeKb} KB</Badge>
-                      {cv.pages && <Badge>{cv.pages} {cv.pages === 1 ? "page" : "pages"}</Badge>}
+                      {cv.pages && (
+                        <Badge>
+                          {cv.pages} {cv.pages === 1 ? "page" : "pages"}
+                        </Badge>
+                      )}
                     </>
                   ) : (
                     <Badge>Coming soon</Badge>
@@ -42,60 +56,56 @@ export function Resume({ cv, index }: { cv: CvInfo; index?: string }) {
             </div>
             <p className="mt-6 leading-relaxed text-muted">
               {cv.available
-                ? "Education, technical skills, projects and experience in a recruiter-friendly format."
+                ? "Education, technical skills and projects on one page, in a format that's easy to scan."
                 : "The downloadable PDF hasn't been published yet. In the meantime, you can reach out and I'll send it directly."}
             </p>
-          </div>
 
-          <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-            {cv.available ? (
-              <>
-                <LinkButton href={CV_URL} download={CV_DOWNLOAD_NAME}>
-                  <Download className="size-4" /> Download CV
+            <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+              {cv.available ? (
+                <>
+                  <Magnetic>
+                    <LinkButton href={CV_URL} download={CV_DOWNLOAD_NAME} size="lg">
+                      <Download className="size-4" /> Download CV
+                    </LinkButton>
+                  </Magnetic>
+                  <Magnetic>
+                    <LinkButton href={CV_URL} newTab variant="secondary" size="lg">
+                      <Eye className="size-4" /> View CV
+                    </LinkButton>
+                  </Magnetic>
+                </>
+              ) : (
+                <LinkButton href="#contact" variant="secondary">
+                  <Mail className="size-4" /> Request my CV
                 </LinkButton>
-                <LinkButton href={CV_URL} newTab variant="secondary">
-                  <ExternalLink className="size-4" /> Open in new tab
-                </LinkButton>
-              </>
-            ) : (
-              <LinkButton href="#contact" variant="secondary">
-                <Mail className="size-4" /> Request my CV
-              </LinkButton>
-            )}
-          </div>
-
-          {isDev && (
-            <div className="rounded-xl border border-dashed border-amber-400/50 bg-amber-400/5 p-4 text-sm text-muted">
-              <p className="flex items-center gap-2 font-medium text-amber-500">
-                <Upload className="size-4" /> Replace CV (dev only)
-              </p>
-              <p className="mt-1.5">
-                Use the <a className="text-fg underline underline-offset-4" href="/admin/cv">CV uploader</a>, run <code className="font-mono text-fg">npm run cv:set -- ./my-cv.pdf</code>, or drop the file at <code className="font-mono text-fg">public/resume/cv.pdf</code>. Commit and redeploy to publish.
-              </p>
+              )}
             </div>
+          </div>
+
+          {cv.available && (
+            <ul className="min-w-0 space-y-4 border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              {glance.map((g) => (
+                <li key={g.k} className="flex flex-col gap-1 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-subtle">{g.k}</span>
+                  <span className="text-fg sm:text-right">{g.v}</span>
+                </li>
+              ))}
+            </ul>
           )}
-        </Reveal>
-
-        <Reveal delay={0.1}>{cv.available ? <PdfPreview src={CV_URL} /> : <DocumentSkeleton />}</Reveal>
-      </div>
-    </Section>
-  );
-}
-
-/** Decorative document card shown while no CV is published (contains no fake content). */
-function DocumentSkeleton() {
-  return (
-    <div className="card relative hidden min-h-[22rem] sm:grid place-items-center overflow-hidden p-8" aria-hidden="true">
-      <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
-      <div className="relative w-full max-w-xs rotate-[-3deg] rounded-xl border border-line-strong bg-bg-elev p-6 shadow-2xl">
-        <div className="h-3 w-2/3 rounded bg-surface-strong" />
-        <div className="mt-2 h-2 w-1/3 rounded bg-surface-strong" />
-        <div className="mt-6 space-y-2">
-          {[90, 75, 85, 60, 80, 70, 88, 55].map((w, i) => (
-            <div key={i} className="h-2 rounded bg-[linear-gradient(90deg,var(--surface-strong),var(--border-strong),var(--surface-strong))] bg-[length:200%_100%] animate-shimmer" style={{ width: `${w}%` }} />
-          ))}
         </div>
-      </div>
-    </div>
+
+        {isDev && (
+          <div className="relative mt-8 rounded-xl border border-dashed border-amber-400/50 bg-amber-400/5 p-4 text-sm text-muted">
+            <p className="flex items-center gap-2 font-medium text-amber-500">
+              <Upload className="size-4" /> Replace CV (dev only)
+            </p>
+            <p className="mt-1.5">
+              Use the <a className="text-fg underline underline-offset-4" href="/admin/cv">CV uploader</a>, run <code className="font-mono text-fg">npm run cv:set -- ./my-cv.pdf</code>, or drop the file at{" "}
+              <code className="font-mono text-fg">public/resume/cv.pdf</code>. Commit and redeploy to publish.
+            </p>
+          </div>
+        )}
+      </Reveal>
+    </Section>
   );
 }
