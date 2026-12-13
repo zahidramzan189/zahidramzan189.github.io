@@ -41,14 +41,15 @@ export function ContactTiles({ items }: { items: Item[] }) {
   };
 
   return (
-    <ul className="grid gap-3">
+    <ul className="grid min-w-0 gap-3">
       {items.map(({ href, label, value }, i) => {
         const Icon = icons[label] ?? ArrowUpRight;
         const external = href.startsWith("http");
-        const canCopy = label === "Email" || label === "Phone";
+        const canCopy = label === "Email" || label === "WhatsApp";
         return (
           <motion.li
             key={label}
+            className="min-w-0"
             initial={{ opacity: 0, y: 24, rotateX: -12 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, margin: "-5% 0px" }}
