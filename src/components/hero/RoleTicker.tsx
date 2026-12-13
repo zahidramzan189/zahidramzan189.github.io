@@ -21,9 +21,9 @@ export function RoleTicker({ roles }: { roles: readonly string[] }) {
           key={roles[i]}
           aria-hidden="true"
           className="col-start-1 row-start-1 whitespace-nowrap bg-[linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2))] bg-clip-text font-semibold text-transparent"
-          initial={{ y: "70%", opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-70%", opacity: 0, filter: "blur(6px)" }}
+          initial={{ y: "70%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-70%", opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {roles[i]}

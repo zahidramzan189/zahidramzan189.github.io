@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
 import { site } from "@/config/site";
-import { introDelay } from "@/lib/intro";
 
 /** Hero portrait with a subtle 3D tilt that follows the pointer (fine pointers only). */
 export function PortraitCard() {
@@ -25,7 +24,10 @@ export function PortraitCard() {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] [perspective:1200px]" onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-[23rem] [perspective:1200px]" onPointerMove={onMove} onPointerLeave={onLeave}>
+      {/* slow orbit rings */}
+      <div className="orbit pointer-events-none absolute -inset-8 -z-10 rounded-full opacity-40" aria-hidden="true" />
+      <div className="orbit pointer-events-none absolute -inset-16 -z-10 rounded-full opacity-20 [animation-direction:reverse] [animation-duration:60s]" aria-hidden="true" />
       {/* glow */}
       <div className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(109_139_255/0.35),transparent)] blur-2xl" aria-hidden="true" />
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative">
@@ -38,14 +40,14 @@ export function PortraitCard() {
               fill
               priority
               fetchPriority="high"
-              sizes="(min-width: 1024px) 26rem, (min-width: 640px) 26rem, 88vw"
+              sizes="(min-width: 640px) 23rem, 88vw"
               className="object-cover object-[50%_30%]"
             />
             <div className="absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(to_top,rgb(5_7_13/0.85),transparent)]" aria-hidden="true" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3" style={{ transform: "translateZ(40px)" }}>
               <div>
-                <p className="text-lg font-semibold tracking-tight text-white">{site.name}</p>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-white/70">{site.title}</p>
+                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-white/60">Currently building</p>
+                <p className="mt-0.5 font-semibold tracking-tight text-white">An AI agent that operates a PC</p>
               </div>
               <span className="grid size-10 place-items-center rounded-full border border-white/20 bg-white/10 font-mono text-[0.65rem] font-bold text-white backdrop-blur">
                 {site.initials}
@@ -60,7 +62,7 @@ export function PortraitCard() {
           style={{ transform: "translateZ(60px)" }}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.2 + introDelay(), duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.9, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
         >
           <div className="mb-2 flex gap-1.5">
@@ -76,7 +78,7 @@ export function PortraitCard() {
           </p>
           <p className="mt-1 text-subtle"># ROC-AUC</p>
           <p>
-            <span className="text-emerald-400 light:text-emerald-700">0.9495</span> <span className="text-subtle">✓ shipped</span>
+            <span className="text-emerald-400 light:text-emerald-700">0.95</span> <span className="text-subtle">✓ deployed</span>
           </p>
         </motion.div>
 
@@ -86,17 +88,17 @@ export function PortraitCard() {
           style={{ transform: "translateZ(50px)" }}
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.4 + introDelay(), duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 1.05, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
         >
-          <span className="size-2 rounded-full bg-emerald-400 animate-pulse-ring" /> 3 AI apps live
+          <span className="size-2 rounded-full bg-emerald-400 animate-pulse-ring" /> 3 apps deployed
         </motion.div>
         <motion.div
           className="glass absolute -bottom-5 right-8 hidden items-center gap-2 rounded-full border border-line px-3 py-2 font-mono text-[0.7rem] shadow-xl sm:flex"
           style={{ transform: "translateZ(70px)" }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.6 + introDelay(), duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 1.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
         >
           <span className="text-accent">{">"}</span> cv · ml · agents
