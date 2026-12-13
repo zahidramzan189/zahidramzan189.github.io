@@ -205,9 +205,6 @@ html.has-cursor,
 html.has-cursor * {
   cursor: none !important;
 }
-html[data-intro="done"] .preloader-root {
-  display: none;
-}
 
 .hero-floor {
   background-image:
@@ -292,11 +289,13 @@ html[data-intro="done"] .preloader-root {
 @keyframes blink { 50% { opacity: 0; } }
 .caret { animation: blink 1s step-end infinite; }
 .footer-giant {
-  background: linear-gradient(180deg, var(--fg) 0%, transparent 95%);
+  background: linear-gradient(100deg, var(--accent-3) 0%, var(--accent) 35%, var(--accent-2) 65%, var(--accent-3) 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0.14;
+  animation: name-shine 8s linear infinite;
+  opacity: 0.9;
 }
 .wa-ring {
   box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
@@ -317,3 +316,31 @@ html[data-intro="done"] .preloader-root {
   pointer-events: none;
 }
 .contact-tile:hover::after { opacity: 1; }
+
+/* ───────────── Motion system v3 ───────────── */
+/* Animated gradient sweep used on the hero surname and footer line. */
+.name-shine {
+  background: linear-gradient(100deg, var(--accent-3) 0%, var(--accent) 30%, var(--accent-2) 55%, var(--accent-3) 80%, var(--accent) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-shine 7s linear infinite;
+}
+@keyframes name-shine {
+  to { background-position: -220% 0; }
+}
+/* Slow orbit ring behind the portrait. */
+.orbit {
+  border: 1px dashed color-mix(in oklab, var(--accent) 45%, transparent);
+  animation: orbit 40s linear infinite;
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+/* Opaque-enough nav so content never shows through. */
+.nav-solid {
+  background: color-mix(in oklab, var(--bg-elev) 92%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}

@@ -6,12 +6,10 @@ import { site } from "@/config/site";
 import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Preloader } from "@/components/fx/Preloader";
 import { Cursor } from "@/components/fx/Cursor";
 import { WhatsAppFab } from "@/components/fx/WhatsAppFab";
 import { SmoothScroll } from "@/components/fx/SmoothScroll";
 import { ScrollProgress } from "@/components/fx/ScrollProgress";
-import { introInitScript } from "@/lib/intro";
 import { DevChecklist } from "@/components/layout/DevChecklist";
 import { themeInitScript } from "@/components/layout/ThemeToggle";
 import { getNavItems, getSetupChecklist } from "@/lib/content";
@@ -75,11 +73,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const isDev = process.env.NODE_ENV !== "production";
 
   return (
-    <html lang="en" data-intro="running" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
-        <noscript><style>{".preloader-root{display:none}"}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body id="top" className="min-h-dvh">
@@ -87,7 +83,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Providers>
-          <Preloader />
           <SmoothScroll />
           <ScrollProgress />
           <Cursor />
