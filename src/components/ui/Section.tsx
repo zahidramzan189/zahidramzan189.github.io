@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/animations/Reveal";
-import { Scramble } from "@/components/fx/Scramble";
+import { GrowLine } from "@/components/animations/GrowLine";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -16,18 +16,18 @@ type Props = {
 
 export function Section({ id, eyebrow, index, title, description, children, className, align = "left" }: Props) {
   return (
-    <section id={id} className={cn("relative py-24 sm:py-32", className)} aria-labelledby={id ? `${id}-title` : undefined}>
+    <section id={id} className={cn("relative py-20 sm:py-24", className)} aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="container-page">
-        <header className={cn("mb-12 max-w-3xl sm:mb-16", align === "center" && "mx-auto text-center")}>
+        <header className={cn("mb-10 max-w-3xl sm:mb-14", align === "center" && "mx-auto text-center")}>
           <Reveal>
             <p className={cn("mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-accent-3", align === "center" && "justify-center")}>
               {index && <span className="text-subtle">{index}</span>}
-              <span className="h-px w-8 bg-[linear-gradient(90deg,var(--accent-3),transparent)]" aria-hidden="true" />
-              <Scramble text={eyebrow} />
+              <GrowLine />
+              <span>{eyebrow}</span>
             </p>
           </Reveal>
-          <Reveal delay={0.05} y={40}>
-            <h2 id={id ? `${id}-title` : undefined} className="text-balance text-4xl font-semibold tracking-[-0.04em] text-fg sm:text-[3.4rem] sm:leading-[1.02]">
+          <Reveal delay={0.05} y={32}>
+            <h2 id={id ? `${id}-title` : undefined} className="text-balance text-4xl font-semibold tracking-[-0.04em] text-fg sm:text-[3.2rem] sm:leading-[1.04]">
               {title}
             </h2>
           </Reveal>
