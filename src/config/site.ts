@@ -13,15 +13,18 @@ export const site = {
   shortName: "Zahid",
   initials: "ZR",
   title: "Machine Learning & AI Engineer",
+  /** Focus areas that rotate next to the title in the hero. */
   roles: [
-    "Machine Learning Engineer",
-    "AI Engineer",
-    "Full-Stack AI Builder",
-    "Computer Vision & NLP",
+    "Computer Vision",
+    "NLP",
+    "Full-Stack AI",
+    "AI Agents",
   ],
-  headline: "I build AI that ships to real users.",
+  headline: "I take machine-learning models from the notebook to deployed products.",
   intro:
-    "Software Engineering student at the Islamia University of Bahawalpur, shipping production machine-learning products — from a live medicine-availability network to computer-vision book recognition and an explainable credit-risk engine.",
+    "I build the data pipeline, the model, the API and the interface — so the AI actually ships.",
+  /** Short status line for the hero badge. */
+  availability: "Open to remote ML / AI roles & internships",
   description:
     "Zahid Ramzan — Machine Learning & AI Engineer. Live projects: MediNet, ShelfScanner and the Enterprise Credit Risk Engine.",
 
