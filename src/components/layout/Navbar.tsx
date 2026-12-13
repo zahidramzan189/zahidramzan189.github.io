@@ -64,8 +64,10 @@ export function Navbar({ items, cvHref }: { items: NavItem[]; cvHref?: string })
         <nav
           aria-label="Main"
           className={cn(
-            "container-page flex h-14 items-center justify-between rounded-full transition-all duration-500",
-            scrolled && "glass mx-3 w-auto border border-line shadow-[0_10px_40px_-20px_rgb(0_0_0/0.6)] sm:mx-auto sm:max-w-[min(76rem,calc(100%-2rem))]",
+            "container-page flex h-14 items-center justify-between rounded-full border transition-all duration-500",
+            scrolled
+              ? "nav-solid mx-3 w-auto border-line shadow-[0_10px_40px_-20px_rgb(0_0_0/0.7)] sm:mx-auto sm:max-w-[min(76rem,calc(100%-2rem))]"
+              : "border-transparent",
           )}
         >
           <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
@@ -76,7 +78,7 @@ export function Navbar({ items, cvHref }: { items: NavItem[]; cvHref?: string })
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {items.map((item) => (
+            {items.filter((item) => item.id !== "contact").map((item) => (
               <li key={item.id}>
                 <a
                   href={href(item.id)}
@@ -93,16 +95,15 @@ export function Navbar({ items, cvHref }: { items: NavItem[]; cvHref?: string })
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            {cvHref && (
-              <a
-                href={cvHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden h-9 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-fg transition-colors hover:bg-surface-strong sm:inline-flex"
-              >
-                Résumé
-              </a>
-            )}
+            <a
+              href={href("contact")}
+              className={cn(
+                "hidden h-9 items-center rounded-full px-4 text-sm font-medium text-white shadow-[0_8px_24px_-10px_var(--accent)] transition-transform hover:-translate-y-0.5 sm:inline-flex",
+                "bg-[linear-gradient(135deg,var(--accent),var(--accent-2))]",
+              )}
+            >
+              Contact me
+            </a>
             <button
               type="button"
               className="grid size-9 place-items-center rounded-full border border-line bg-surface text-fg lg:hidden"

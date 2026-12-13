@@ -11,9 +11,9 @@ export function Footer({ items }: { items: NavItem[] }) {
   return (
     <footer className="relative border-t border-line">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-60" aria-hidden="true" />
-      <div className="overflow-hidden pt-16" aria-hidden="true">
-        <p className="footer-giant select-none whitespace-nowrap text-center text-[clamp(4rem,17vw,16rem)] font-bold leading-[0.8] tracking-[-0.07em]">
-          LET&apos;S BUILD
+      <div className="overflow-hidden px-4 pt-16" aria-hidden="true">
+        <p className="footer-giant select-none whitespace-nowrap pb-[0.08em] text-center text-[clamp(3rem,12vw,11rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+          Let’s build.
         </p>
       </div>
       <div className="container-page py-14">
@@ -23,7 +23,9 @@ export function Footer({ items }: { items: NavItem[] }) {
               <span className="grid size-8 place-items-center rounded-lg bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] font-mono text-xs font-bold text-white">{site.initials}</span>
               <span className="font-semibold tracking-tight">{site.name}</span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-muted">{site.roles.slice(0, 2).join(" · ")}. {site.intro}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {site.title}. {site.headline}
+            </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3">
             {items.map((i) => (
@@ -38,7 +40,7 @@ export function Footer({ items }: { items: NavItem[] }) {
         </div>
         <div className="mt-12 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-subtle">
-            © <Year /> {site.name}. Built with Next.js.
+            © <Year /> {site.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             {socials.map(({ href, label, Icon }) => (
