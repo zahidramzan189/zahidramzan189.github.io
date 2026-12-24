@@ -26,14 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Prepare static export
-        run: node scripts/prepare-static.mjs
       - name: Build
         run: npx next build
         env:
-          STATIC_EXPORT: "1"
           NEXT_PUBLIC_SITE_URL: https://zahidramzan189.github.io
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
